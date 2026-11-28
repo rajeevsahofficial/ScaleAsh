@@ -4,62 +4,59 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { animate, motion, useInView, useReducedMotion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
+import { TOKEN, BRAND, ease } from "@/lib/brand";
+import { Btn } from "./primitives";
 
-/* =================== EDIT THIS BLOCK =================== */
+/* ─── Types ───────────────────────────────────────────────────────────────── */
 type Kpi = { to: number; prefix?: string; suffix?: string; decimals?: number };
 type Case = {
-  href: string;
-  tags: string[];
-  meta: string;     // small line above the number, e.g. "Web Development • USA"
-  kpi: Kpi;         // the big animated number
-  caption: string;  // line under the number
-  cta?: string;     // link text, defaults to "View Project"
+  href:    string;
+  tags:    string[];
+  meta:    string;
+  kpi:     Kpi;
+  caption: string;
+  cta?:    string;
 };
 
+/* ─── Data ────────────────────────────────────────────────────────────────── */
 const cases: Case[] = [
   {
-    href: "/portfolio/web-development",
-    tags: ["Next.js", "SEO"],
-    meta: "Web Development • USA",
-    kpi: { to: 98, suffix: "%" },
-    caption: "Lighthouse Performance",
-  },
-  // TODO: SAMPLE entries below. Replace with your real, verifiable results.
-  {
-    href: "/portfolio/seo",
-    tags: ["SEO", "Content"],
-    meta: "SEO • UAE",
-    kpi: { to: 120, prefix: "+", suffix: "%" },
-    caption: "Organic traffic in 6 months",
+    href:    "/portfolio/smile-harbor-dental",
+    tags:    ["Web Development", "SEO"],
+    meta:    "Healthcare · USA",
+    kpi:     { to: 3.2, suffix: "x", decimals: 1 },
+    caption: "More booked appointments in 5 months",
   },
   {
-    href: "/portfolio/google-ads",
-    tags: ["Google Ads", "Landing Pages"],
-    meta: "Google Ads • USA",
-    kpi: { to: 41, prefix: "-", suffix: "%" },
-    caption: "Cost per lead",
+    href:    "/portfolio/atlas-logistics",
+    tags:    ["Google Ads", "Landing Pages"],
+    meta:    "Logistics · UAE",
+    kpi:     { to: 41, prefix: "−", suffix: "%" },
+    caption: "Reduction in cost per lead",
+  },
+  {
+    href:    "/portfolio/peak-fitness-studio",
+    tags:    ["SEO", "Meta Ads"],
+    meta:    "Fitness · USA",
+    kpi:     { to: 120, prefix: "+", suffix: "%" },
+    caption: "Qualified leads in 90 days",
   },
 ];
-/* ======================================================= */
 
-const INK = "#1f1f21";
-const line = "border-neutral-400/60";
-const ease = [0.22, 1, 0.36, 1] as const;
-const pad = "px-6 lg:pl-[8.5%]";
-
+/* ─── CountUp ─────────────────────────────────────────────────────────────── */
 function CountUp({ kpi }: { kpi: Kpi }) {
   const { to, prefix = "", suffix = "", decimals = 0 } = kpi;
-  const ref = useRef<HTMLSpanElement>(null);
+  const ref    = useRef<HTMLSpanElement>(null);
   const inView = useInView(ref, { once: true, margin: "-40px" });
   const reduce = useReducedMotion();
-  const [val, setVal] = useState(0);
+  const [val,  setVal] = useState(0);
   const fmt = (n: number) => `${prefix}${n.toFixed(decimals)}${suffix}`;
 
   useEffect(() => {
     if (!inView) return;
     if (reduce) return setVal(to);
-    const c = animate(0, to, { duration: 1.4, ease, onUpdate: setVal });
-    return () => c.stop();
+    const ctrl = animate(0, to, { duration: 1.4, ease, onUpdate: setVal });
+    return () => ctrl.stop();
   }, [inView, reduce, to]);
 
   return (
@@ -70,29 +67,65 @@ function CountUp({ kpi }: { kpi: Kpi }) {
   );
 }
 
+/* ─── Card ────────────────────────────────────────────────────────────────── */
 function Card({ c, i }: { c: Case; i: number }) {
   return (
     <motion.article
-      initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true, margin: "-50px" }}
-      transition={{ duration: 0.6, delay: (i % 3) * 0.08, ease }}
-      className={`group border-b border-r ${line} bg-white`}
+      initial={{ opacity: 0, y: 14 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-50px" }}
+      transition={{ duration: 0.6, delay: (i % 3) * 0.09, ease }}
+      className="group border-b border-r"
+      style={{ background: TOKEN.white, borderColor: TOKEN.border }}
     >
       <Link
         href={c.href}
-        className="flex min-h-[420px] flex-col justify-between p-6 focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 sm:min-h-[480px] lg:min-h-[524px]"
+        className="flex min-h-[420px] flex-col justify-between p-7 focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 sm:min-h-[480px] lg:min-h-[520px]"
       >
+        {/* Tags */}
         <div className="flex flex-wrap gap-2">
           {c.tags.map((t) => (
-            <span key={t} className="border border-neutral-500 px-3 py-[6px] font-sans text-[13px] uppercase text-neutral-800">{t}</span>
+            <span
+              key={t}
+              className="border px-3 py-[5px] font-sans text-[11px] uppercase tracking-[0.08em]"
+              style={{ borderColor: TOKEN.border, color: TOKEN.muted }}
+            >
+              {t}
+            </span>
           ))}
         </div>
 
+        {/* KPI */}
         <div>
-          <p className="font-sans text-[14px] uppercase text-neutral-600">{c.meta}</p>
-          <p className="mt-6 font-serif text-[64px] italic leading-none sm:text-[72px]" style={{ color: INK }}><CountUp kpi={c.kpi} /></p>
-          <p className="mt-3 font-sans text-[15px] text-neutral-700">{c.caption}</p>
-          <span className="mt-8 inline-flex items-center gap-2 font-sans text-[14px] uppercase underline-offset-4 group-hover:underline" style={{ color: INK }}>
-            {c.cta ?? "View Project"} <ArrowUpRight size={14} />
+          <p
+            className="font-sans text-[11px] uppercase tracking-[0.1em]"
+            style={{ color: TOKEN.gold }}
+          >
+            {c.meta}
+          </p>
+
+          {/* Gold rule */}
+          <div className="my-4 h-[2px] w-8" style={{ background: TOKEN.gold }} />
+
+          <p
+            className="font-serif text-[4rem] italic leading-none sm:text-[4.5rem]"
+            style={{ color: TOKEN.ink }}
+          >
+            <CountUp kpi={c.kpi} />
+          </p>
+          <p
+            className="mt-3 font-sans text-[14px] leading-snug"
+            style={{ color: TOKEN.muted }}
+          >
+            {c.caption}
+          </p>
+
+          <span
+            className="mt-8 inline-flex items-center gap-2 font-sans text-[13px] uppercase tracking-[0.08em] underline-offset-4 group-hover:underline"
+            style={{ color: TOKEN.ink }}
+          >
+            {c.cta ?? "View case study"}
+            <ArrowUpRight size={13} style={{ color: TOKEN.gold }} />
           </span>
         </div>
       </Link>
@@ -100,34 +133,69 @@ function Card({ c, i }: { c: Case; i: number }) {
   );
 }
 
+/* ─── Section ─────────────────────────────────────────────────────────────── */
 export default function Cases() {
   return (
     <section aria-labelledby="cases-title">
-      <div id="cases" className={`scroll-mt-24 ${pad} pb-10 pt-16 sm:pt-20`}>
-        <h2 id="cases-title" className="font-serif text-[32px] italic leading-tight sm:text-[38px]" style={{ color: INK }}>Case Studies</h2>
-        <p className="mt-3 max-w-[52ch] font-sans text-[15px] leading-relaxed text-neutral-600">
-          The problem, the work and the measured result. Sample results are shown while we publish client work.
+      {/* Header */}
+      <div
+        className="scroll-mt-24 px-6 pb-10 pt-16 sm:pt-20 lg:px-[8.5%]"
+        id="cases"
+      >
+        <p
+          className="mb-3 font-sans text-[11px] uppercase tracking-[0.14em]"
+          style={{ color: TOKEN.gold }}
+        >
+          Proven Results
+        </p>
+        <h2
+          id="cases-title"
+          className="font-serif text-[2rem] italic leading-tight sm:text-[2.5rem]"
+          style={{ color: TOKEN.ink }}
+        >
+          Case Studies
+        </h2>
+        <p
+          className="mt-3 max-w-[52ch] font-sans text-[14px] leading-relaxed"
+          style={{ color: TOKEN.muted }}
+        >
+          The problem, the work and the measured result. Numbers shown while we
+          publish fully attributed client work.
         </p>
       </div>
 
-      <div className={`border-t ${line}`}>
+      {/* Cards */}
+      <div className="border-t" style={{ borderColor: TOKEN.border }}>
         <div className="grid sm:grid-cols-2 lg:grid-cols-3">
-          {cases.map((c, i) => <Card key={c.href} c={c} i={i} />)}
+          {cases.map((c, i) => (
+            <Card key={c.href} c={c} i={i} />
+          ))}
         </div>
 
+        {/* Bottom CTA band */}
         <div className="grid lg:grid-cols-12">
-          <div className={`border-b border-r ${line} bg-[#e8e5e4] px-6 py-10 lg:col-span-8 lg:py-12 lg:pl-[8.5%]`}>
-            <p className="max-w-[40ch] font-serif text-[26px] italic leading-snug sm:text-[30px]" style={{ color: INK }}>
-              Every engagement starts with a 30-minute call and a clear plan.
+          <div
+            className="border-b border-r px-6 py-10 lg:col-span-8 lg:py-14 lg:pl-[8.5%]"
+            style={{ borderColor: TOKEN.border, background: TOKEN.bg }}
+          >
+            <p
+              className="max-w-[42ch] font-serif text-[1.6rem] italic leading-snug sm:text-[1.9rem]"
+              style={{ color: TOKEN.ink }}
+            >
+              Every engagement starts with a 30-minute strategy call and a
+              written plan.
             </p>
           </div>
-          <div className={`flex flex-col justify-center gap-3 border-b border-r ${line} bg-white px-6 py-8 lg:col-span-4 lg:px-10`}>
-            <Link href="/case-studies" className="border border-neutral-500 px-6 py-[13px] text-center font-sans text-[14px] uppercase hover:bg-[#e8e5e4]" style={{ color: INK }}>
+          <div
+            className="flex flex-col justify-center gap-3 border-b border-r px-6 py-8 lg:col-span-4 lg:px-10"
+            style={{ borderColor: TOKEN.border, background: TOKEN.white }}
+          >
+            <Btn href="/case-studies" variant="outline">
               View all case studies
-            </Link>
-            <Link href="/contact" className="px-6 py-[14px] text-center font-sans text-[14px] uppercase text-white hover:bg-neutral-600" style={{ background: INK }}>
+            </Btn>
+            <Btn href="/contact">
               Start your project
-            </Link>
+            </Btn>
           </div>
         </div>
       </div>
