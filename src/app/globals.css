@@ -1,75 +1,67 @@
 @import "tailwindcss";
 
-/* ─── ScaleAsh Design Tokens ─────────────────────────────────────────────── */
-:root {
-  /* Surfaces */
-  --sa-bg:          #ECEAE7;   /* warm greige — page background                */
-  --sa-surface:     #F7F5F3;   /* slightly lighter — card/cell on grey sections */
-  --sa-white:       #FFFFFF;
-
-  /* Ink */
-  --sa-ink:         #17171A;   /* near-black — primary text                    */
-  --sa-ink-60:      #17171A99; /* 60% ink — muted text                         */
-  --sa-muted:       #6B6B72;   /* medium grey — captions, labels               */
-
-  /* Accent — a single, restrained gold */
-  --sa-gold:        #B8902A;
-  --sa-gold-light:  #F5EDD5;
-
-  /* Border */
-  --sa-border:      rgba(90, 85, 80, 0.28);
-
-  /* Typography scale */
-  --sa-display:     clamp(2.6rem, 5vw + 1rem, 4.5rem);
-  --sa-h2:          clamp(2rem, 3vw + 0.5rem, 2.75rem);
-  --sa-h3:          clamp(1.4rem, 1.5vw + 0.5rem, 1.875rem);
-  --sa-body:        1rem;
-  --sa-sm:          0.875rem;
-  --sa-xs:          0.8125rem;
-
-  /* Motion */
-  --sa-ease:        cubic-bezier(0.22, 1, 0.36, 1);
-  --sa-dur:         0.65s;
+/* ─── Tailwind font-family overrides ─────────────────────────────────────── */
+@theme {
+  --font-sans:  var(--font-manrope),  system-ui, sans-serif;
+  --font-serif: var(--font-playfair), Georgia, "Times New Roman", serif;
+  --font-mono:  var(--font-geist-mono), "Courier New", monospace;
 }
 
-/* ─── Base ───────────────────────────────────────────────────────────────── */
+/* ─── ScaleAsh design tokens ─────────────────────────────────────────────── */
+:root {
+  /* Neutral system */
+  --sa-ink:        #17171A;
+  --sa-bg:         #EEE7DA;
+  --sa-white:      #FFFFFF;
+  --sa-muted:      #6B6B72;
+  --sa-border:     rgba(90,85,80,0.28);
+
+  /* Homepage warm palette */
+  --sa-panel:      #EEE7DA;
+  --sa-cream:      #F7F0E5;
+  --sa-forest:     #123F38;
+  --sa-gold:       #B8902A;
+  --sa-gold-light: #F5EDD5;
+  --sa-label:      #6B6452;
+  --sa-line:       rgba(18,63,56,0.20);
+
+  /* Easing */
+  --sa-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ─── Base reset ─────────────────────────────────────────────────────────── */
 *, *::before, *::after { box-sizing: border-box; }
 
 html {
   scroll-behavior: smooth;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
 }
 
 body {
-  background-color: var(--sa-bg);
-  color: var(--sa-ink);
+  background-color: var(--sa-panel);
+  color: var(--sa-forest);
+  font-family: var(--font-manrope), system-ui, sans-serif;
 }
 
 /* Selection */
 ::selection {
   background: var(--sa-gold-light);
-  color: var(--sa-ink);
+  color: var(--sa-forest);
 }
 
-/* ─── Focus rings ────────────────────────────────────────────────────────── */
+/* Focus rings */
 :focus-visible {
-  outline: 2px solid var(--sa-ink);
+  outline: 2px solid var(--sa-gold);
   outline-offset: 3px;
 }
 
-/* ─── Scrollbar (Webkit) ─────────────────────────────────────────────────── */
-::-webkit-scrollbar { width: 8px; height: 8px; }
-::-webkit-scrollbar-track { background: var(--sa-bg); }
-::-webkit-scrollbar-thumb { background: var(--sa-border); border-radius: 4px; }
+/* Scrollbar */
+::-webkit-scrollbar { width: 7px; height: 7px; }
+::-webkit-scrollbar-track { background: var(--sa-cream); }
+::-webkit-scrollbar-thumb { background: var(--sa-line); border-radius: 4px; }
 
-/* ─── Utilities exposed as CSS classes ───────────────────────────────────── */
-.sa-serif   { font-family: var(--font-playfair), Georgia, "Times New Roman", serif; }
-.sa-sans    { font-family: var(--font-manrope), system-ui, sans-serif; }
-.sa-mono    { font-family: var(--font-geist-mono), "Courier New", monospace; }
-
-/* Count-up animation (used in Cases.tsx) */
-@keyframes sa-count { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
-
-/* Testimonial progress bar */
-@keyframes tprog { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+/* ─── Keyframes ──────────────────────────────────────────────────────────── */
+@keyframes tprog  { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }

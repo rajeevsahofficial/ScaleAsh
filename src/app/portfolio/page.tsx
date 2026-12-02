@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import { projects } from "@/lib/portfolio";
-import PortfolioGrid from "@/components/x";
+import PortfolioGrid from "@/components/PortfolioGrid";
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://example.com";
-const NAME = "Brightlane"; // TODO
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://scaleash.com";
+const NAME = "ScaleAsh";
 
 export const metadata: Metadata = {
   title: `Portfolio | Websites, SEO and ad campaigns by ${NAME}`,

@@ -19,11 +19,10 @@ import ProcessSection   from "./ProcessSection";
 import ProjectsSection  from "./ProjectsSection";
 import Cases            from "./Cases";
 import Testimonials     from "./Testimonials";
-import PricingSection   from "./PricingSection";
 import FaqSection       from "./FaqSection";
 import ContactSection   from "./ContactSection";
 
-/* ─── JSON-LD ─────────────────────────────────────────────────────────────── */
+
 function JsonLd() {
   const data = {
     "@context": "https://schema.org",
@@ -92,7 +91,6 @@ export default function HomePage() {
       <ProjectsSection />
       <Cases />
       <Testimonials />
-      <PricingSection />
       <FaqSection />
       <ContactSection />
     </main>

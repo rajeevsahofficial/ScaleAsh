@@ -9,38 +9,25 @@ import {
   useMotionValueEvent,
   useScroll,
 } from "framer-motion";
-import {
-  ArrowUpRight,
-  ChevronDown,
-  Mail,
-  Menu,
-  Phone,
-  X,
-} from "lucide-react";
+import { ArrowUpRight, ChevronDown, Mail, Menu, Phone, X } from "lucide-react";
 import { BRAND, TOKEN, ease } from "@/lib/brand";
+
+/* ─── Colour aliases (warm-green palette, same as every section) ──────────── */
+const MAIN_BG   = TOKEN.cream;    // #F7F0E5 — main bar background
+const DRAWER_BG = TOKEN.panel;    // #EEE7DA — mobile drawer background
+const UTIL_BG   = TOKEN.forest;   // #123F38 — utility bar background
+const HEAD      = TOKEN.forest;   // #123F38 — wordmark / nav text
+const RULE      = TOKEN.line;     // rgba(18,63,56,0.20) — borders
+const GOLD      = TOKEN.gold;     // #B8902A — active underline / accent
+const LABEL     = TOKEN.label;    // #6B6452 — muted nav link colour
+const SUB_BG    = TOKEN.goldLight;// #F5EDD5 — mobile submenu background
 
 /* ─── Nav data ────────────────────────────────────────────────────────────── */
 const serviceItems = [
-  {
-    label: "Web Development",
-    href:  "/services/web-development",
-    desc:  "Fast, SEO-ready websites built to convert",
-  },
-  {
-    label: "SEO",
-    href:  "/services/seo",
-    desc:  "Rank for the searches that matter most",
-  },
-  {
-    label: "Google Ads",
-    href:  "/services/google-ads",
-    desc:  "Search campaigns reported on leads",
-  },
-  {
-    label: "Meta Ads",
-    href:  "/services/meta-ads",
-    desc:  "Facebook & Instagram lead generation",
-  },
+  { label: "Web Development", href: "/services/web-development", desc: "Fast, SEO-ready websites built to convert"  },
+  { label: "SEO",             href: "/services/seo",             desc: "Rank for the searches that matter most"     },
+  { label: "Google Ads",      href: "/services/google-ads",      desc: "Search campaigns reported on leads"         },
+  { label: "Meta Ads",        href: "/services/meta-ads",        desc: "Facebook & Instagram lead generation"       },
 ];
 
 const links = [
@@ -61,42 +48,28 @@ export default function Navbar() {
   const [mobileServices, setMobileServices] = useState(false);
   const { scrollY } = useScroll();
 
-  /* Hide/show on scroll */
   useMotionValueEvent(scrollY, "change", (y) => {
     const prev = scrollY.getPrevious() ?? 0;
     setHidden(y > prev && y > 120 && !drawerOpen);
     setScrolled(y > 8);
   });
 
-  /* Close on route change */
-  useEffect(() => {
-    setDrawerOpen(false);
-    setMegaOpen(false);
-  }, [pathname]);
+  useEffect(() => { setDrawerOpen(false); setMegaOpen(false); }, [pathname]);
 
-  /* Scroll lock + keyboard + resize */
   useEffect(() => {
     document.body.style.overflow = drawerOpen ? "hidden" : "";
-    const onKey    = (e: KeyboardEvent) => {
-      if (e.key === "Escape") { setDrawerOpen(false); setMegaOpen(false); }
-    };
+    const onKey    = (e: KeyboardEvent) => { if (e.key === "Escape") { setDrawerOpen(false); setMegaOpen(false); } };
     const onResize = () => { if (window.innerWidth >= 1024) setDrawerOpen(false); };
-    window.addEventListener("keydown",  onKey);
-    window.addEventListener("resize",   onResize);
+    window.addEventListener("keydown", onKey);
+    window.addEventListener("resize",  onResize);
     return () => {
       document.body.style.overflow = "";
-      window.removeEventListener("keydown",  onKey);
-      window.removeEventListener("resize",   onResize);
+      window.removeEventListener("keydown", onKey);
+      window.removeEventListener("resize",  onResize);
     };
   }, [drawerOpen]);
 
-  const isActive = (href: string) =>
-    pathname === href || pathname.startsWith(href + "/");
-
-  /* ── Shared styles ── */
-  const utilBar  = { background: TOKEN.ink, borderColor: `${TOKEN.border}` };
-  const mainBar  = { background: TOKEN.white, borderColor: TOKEN.border };
-  const inkColor = { color: TOKEN.ink };
+  const isActive = (href: string) => pathname === href || pathname.startsWith(href + "/");
 
   return (
     <>
@@ -105,42 +78,30 @@ export default function Navbar() {
         transition={{ duration: 0.35, ease }}
         className="fixed inset-x-0 top-0 z-50"
       >
-        {/* ── Utility bar (xl+) ── */}
-        <div
-          className="hidden border-b xl:block"
-          style={utilBar}
-        >
-          <div className="mx-auto flex h-9 max-w-[1600px] items-center justify-between px-8 font-sans text-[12px] uppercase tracking-[0.08em]">
-            <span style={{ color: "rgba(255,255,255,0.5)" }}>
+        {/* ── Utility bar (xl+) — forest background, cream text ── */}
+        <div className="hidden border-b xl:block" style={{ background: UTIL_BG, borderColor: "rgba(247,240,229,0.12)" }}>
+          <div className="mx-auto flex h-9 max-w-[1600px] items-center justify-between px-8 font-sans text-[11px] uppercase tracking-[0.1em]">
+            <span style={{ color: "rgba(247,240,229,0.55)" }}>
               Web development · SEO · Paid advertising for ambitious businesses
             </span>
-            <div className="flex items-center gap-6" style={{ color: "rgba(255,255,255,0.65)" }}>
-              <a
-                href={`mailto:${BRAND.email}`}
-                className="flex items-center gap-1.5 transition-colors hover:text-white"
-              >
-                <Mail size={12} />
-                {BRAND.email}
+            <div className="flex items-center gap-6" style={{ color: "rgba(247,240,229,0.65)" }}>
+              <a href={`mailto:${BRAND.email}`} className="flex items-center gap-1.5 transition-colors hover:text-[#F7F0E5]">
+                <Mail size={11} />{BRAND.email}
               </a>
-              <a
-                href={`tel:${BRAND.phone.replace(/[^+\d]/g, "")}`}
-                className="flex items-center gap-1.5 transition-colors hover:text-white"
-              >
-                <Phone size={12} />
-                {BRAND.phone}
+              <a href={`tel:${BRAND.phone.replace(/[^+\d]/g, "")}`} className="flex items-center gap-1.5 transition-colors hover:text-[#F7F0E5]">
+                <Phone size={11} />{BRAND.phone}
               </a>
             </div>
           </div>
         </div>
 
-        {/* ── Main bar ── */}
+        {/* ── Main bar — cream background ── */}
         <div
           className="border-b transition-shadow"
           style={{
-            ...mainBar,
-            boxShadow: scrolled
-              ? "0 4px 24px -8px rgba(23,23,26,0.12)"
-              : "none",
+            background:  MAIN_BG,
+            borderColor: RULE,
+            boxShadow:   scrolled ? "0 4px 24px -8px rgba(18,63,56,0.14)" : "none",
           }}
         >
           <nav
@@ -148,23 +109,14 @@ export default function Navbar() {
             aria-label="Main navigation"
           >
             {/* Wordmark */}
-            <Link
-              href="/"
-              className="flex items-center gap-2 px-5 sm:px-8"
-              style={inkColor}
-            >
-              {/* Gold accent mark */}
-              <span
-                className="hidden h-4 w-[3px] sm:block"
-                style={{ background: TOKEN.gold }}
-                aria-hidden
-              />
-              <span className="font-serif text-[22px] italic tracking-tight sm:text-[25px]">
+            <Link href="/" className="flex items-center gap-2 px-5 sm:px-8">
+              <span className="h-4 w-[3px] hidden sm:block" style={{ background: GOLD }} aria-hidden />
+              <span className="font-serif text-[22px] italic tracking-tight sm:text-[25px]" style={{ color: HEAD }}>
                 {BRAND.name}
               </span>
             </Link>
 
-            {/* ── Desktop links ── */}
+            {/* Desktop nav links */}
             <ul className="hidden items-stretch lg:flex">
               {links.map((l) => (
                 <li
@@ -173,24 +125,20 @@ export default function Navbar() {
                   onMouseEnter={() => l.mega && setMegaOpen(true)}
                   onMouseLeave={() => l.mega && setMegaOpen(false)}
                   onFocus={() => l.mega && setMegaOpen(true)}
-                  onBlur={(e) =>
-                    l.mega &&
-                    !e.currentTarget.contains(e.relatedTarget as Node) &&
-                    setMegaOpen(false)
-                  }
+                  onBlur={(e) => l.mega && !e.currentTarget.contains(e.relatedTarget as Node) && setMegaOpen(false)}
                 >
                   <Link
                     href={l.href}
                     aria-current={isActive(l.href) ? "page" : undefined}
                     aria-haspopup={l.mega ? "true" : undefined}
                     aria-expanded={l.mega ? megaOpen : undefined}
-                    className="relative flex items-center gap-1 px-4 font-sans text-[13px] uppercase tracking-[0.08em] transition-colors hover:text-black xl:px-5"
-                    style={{ color: "rgba(23,23,26,0.6)" }}
+                    className="relative flex items-center gap-1 px-4 font-sans text-[12px] font-semibold uppercase tracking-[0.1em] transition-opacity hover:opacity-100 xl:px-5"
+                    style={{ color: isActive(l.href) ? HEAD : LABEL }}
                   >
                     {l.label}
                     {l.mega && (
                       <ChevronDown
-                        size={12}
+                        size={11}
                         className={`transition-transform duration-200 ${megaOpen ? "rotate-180" : ""}`}
                       />
                     )}
@@ -198,12 +146,12 @@ export default function Navbar() {
                       <motion.span
                         layoutId="nav-underline"
                         className="absolute inset-x-4 bottom-0 h-[2px] xl:inset-x-5"
-                        style={{ background: TOKEN.gold }}
+                        style={{ background: GOLD }}
                       />
                     )}
                   </Link>
 
-                  {/* Mega menu */}
+                  {/* Mega menu dropdown */}
                   <AnimatePresence>
                     {l.mega && megaOpen && (
                       <motion.div
@@ -211,47 +159,37 @@ export default function Navbar() {
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0, y: 6 }}
                         transition={{ duration: 0.2 }}
-                        className="absolute left-0 top-full w-[520px] border shadow-xl"
+                        className="absolute left-0 top-full w-[500px] border"
                         style={{
-                          background:   TOKEN.white,
-                          borderColor:  TOKEN.border,
-                          boxShadow:    "0 20px 48px -12px rgba(23,23,26,0.18)",
+                          background:  TOKEN.cream,
+                          borderColor: RULE,
+                          boxShadow:   "0 20px 48px -12px rgba(18,63,56,0.18)",
                         }}
                       >
-                        {/* Top accent */}
-                        <div
-                          className="h-[2px] w-full"
-                          style={{ background: TOKEN.gold }}
-                        />
+                        {/* Gold top rule */}
+                        <div className="h-[2px] w-full" style={{ background: GOLD }} />
                         <ul className="grid grid-cols-2">
                           {serviceItems.map((s, idx) => (
                             <li
                               key={s.href}
-                              className="border-neutral-100"
                               style={{
-                                borderRight:  idx % 2 === 0 ? `1px solid ${TOKEN.border}` : "none",
-                                borderBottom: idx < 2       ? `1px solid ${TOKEN.border}` : "none",
+                                borderRight:  idx % 2 === 0 ? `1px solid ${RULE}` : "none",
+                                borderBottom: idx < 2 ? `1px solid ${RULE}` : "none",
                               }}
                             >
                               <Link
                                 href={s.href}
-                                className="group block p-5 transition-colors hover:bg-[#F7F5F3]"
+                                className="group block p-5 transition-colors hover:bg-[#EEE7DA]"
                               >
-                                <span
-                                  className="flex items-center justify-between font-serif text-[18px] italic"
-                                  style={inkColor}
-                                >
+                                <span className="flex items-center justify-between font-serif text-[17px] italic" style={{ color: HEAD }}>
                                   {s.label}
                                   <ArrowUpRight
-                                    size={14}
+                                    size={13}
                                     className="opacity-0 transition-opacity group-hover:opacity-100"
-                                    style={{ color: TOKEN.gold }}
+                                    style={{ color: GOLD }}
                                   />
                                 </span>
-                                <span
-                                  className="mt-1 block font-sans text-[12px]"
-                                  style={{ color: TOKEN.muted }}
-                                >
+                                <span className="mt-1 block font-sans text-[12px]" style={{ color: TOKEN.label }}>
                                   {s.desc}
                                 </span>
                               </Link>
@@ -265,17 +203,17 @@ export default function Navbar() {
               ))}
             </ul>
 
-            {/* ── CTA + burger ── */}
+            {/* CTA + burger */}
             <div className="flex items-stretch">
               <Link
                 href="/contact"
-                className="group relative hidden items-center overflow-hidden px-6 font-sans text-[13px] uppercase tracking-[0.08em] text-white sm:flex xl:px-8"
-                style={{ background: TOKEN.ink }}
+                className="group relative hidden items-center overflow-hidden px-6 font-sans text-[12px] font-semibold uppercase tracking-[0.1em] text-white sm:flex xl:px-8"
+                style={{ background: HEAD }}
               >
                 <span
                   aria-hidden
                   className="absolute inset-0 origin-left scale-x-0 transition-transform duration-300 group-hover:scale-x-100"
-                  style={{ background: TOKEN.gold }}
+                  style={{ background: GOLD }}
                 />
                 <span className="relative">Get a quote</span>
               </Link>
@@ -284,10 +222,10 @@ export default function Navbar() {
                 onClick={() => setDrawerOpen(true)}
                 aria-label="Open navigation menu"
                 aria-expanded={drawerOpen}
-                className="flex w-[64px] items-center justify-center border-l transition-colors hover:bg-[#F7F5F3] sm:w-[72px] lg:hidden"
-                style={{ borderColor: TOKEN.border }}
+                className="flex w-[60px] items-center justify-center border-l transition-colors hover:bg-[#EEE7DA] sm:w-[68px] lg:hidden"
+                style={{ borderColor: RULE }}
               >
-                <Menu size={22} style={inkColor} />
+                <Menu size={21} style={{ color: HEAD }} />
               </button>
             </div>
           </nav>
@@ -298,7 +236,6 @@ export default function Navbar() {
       <AnimatePresence>
         {drawerOpen && (
           <>
-            {/* Backdrop */}
             <motion.div
               key="backdrop"
               initial={{ opacity: 0 }}
@@ -306,10 +243,9 @@ export default function Navbar() {
               exit={{ opacity: 0 }}
               onClick={() => setDrawerOpen(false)}
               className="fixed inset-0 z-[60] lg:hidden"
-              style={{ background: "rgba(23,23,26,0.5)" }}
+              style={{ background: "rgba(18,63,56,0.45)" }}
             />
 
-            {/* Drawer */}
             <motion.aside
               key="drawer"
               role="dialog"
@@ -320,70 +256,62 @@ export default function Navbar() {
               exit={{ x: "100%" }}
               transition={{ duration: 0.42, ease }}
               className="fixed inset-y-0 right-0 z-[70] flex w-full flex-col sm:w-[420px] lg:hidden"
-              style={{ background: TOKEN.white }}
+              style={{ background: DRAWER_BG }}
             >
               {/* Drawer header */}
               <div
                 className="flex h-[64px] items-stretch justify-between border-b sm:h-[72px]"
-                style={{ borderColor: TOKEN.border }}
+                style={{ borderColor: RULE }}
               >
-                <span
-                  className="flex items-center gap-2 px-5 font-serif text-[22px] italic sm:px-8"
-                  style={inkColor}
-                >
-                  <span
-                    className="h-4 w-[3px]"
-                    style={{ background: TOKEN.gold }}
-                    aria-hidden
-                  />
+                <span className="flex items-center gap-2 px-5 font-serif text-[22px] italic sm:px-8" style={{ color: HEAD }}>
+                  <span className="h-4 w-[3px]" style={{ background: GOLD }} aria-hidden />
                   {BRAND.name}
                 </span>
                 <button
                   onClick={() => setDrawerOpen(false)}
                   aria-label="Close navigation menu"
-                  className="flex w-[64px] items-center justify-center border-l transition-colors hover:bg-[#F7F5F3] sm:w-[72px]"
-                  style={{ borderColor: TOKEN.border }}
+                  className="flex w-[60px] items-center justify-center border-l transition-colors hover:bg-[#E0D8CC] sm:w-[68px]"
+                  style={{ borderColor: RULE }}
                 >
-                  <X size={22} style={inkColor} />
+                  <X size={21} style={{ color: HEAD }} />
                 </button>
               </div>
 
-              {/* Links */}
+              {/* Nav links */}
               <ul className="flex-1 overflow-y-auto">
                 {links.map((l, i) => (
                   <motion.li
                     key={l.href}
                     initial={{ opacity: 0, x: 16 }}
                     animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: 0.1 + i * 0.05, duration: 0.35, ease }}
+                    transition={{ delay: 0.08 + i * 0.05, duration: 0.35, ease }}
                     className="border-b"
-                    style={{ borderColor: TOKEN.border }}
+                    style={{ borderColor: RULE }}
                   >
                     {l.mega ? (
                       <>
                         <div className="flex items-stretch">
                           <Link
                             href={l.href}
-                            className="flex-1 px-5 py-5 font-serif text-[1.75rem] italic sm:px-8"
-                            style={inkColor}
+                            className="flex-1 px-5 py-5 font-serif text-[1.65rem] italic sm:px-8"
+                            style={{ color: HEAD }}
                           >
                             {l.label}
                           </Link>
                           <button
-                            onClick={() => setMobileServices((v) => !v)}
+                            onClick={() => setMobileServices(v => !v)}
                             aria-label="Toggle services submenu"
                             aria-expanded={mobileServices}
-                            className="flex w-[64px] items-center justify-center border-l transition-colors hover:bg-[#F7F5F3]"
-                            style={{ borderColor: TOKEN.border }}
+                            className="flex w-[60px] items-center justify-center border-l transition-colors hover:bg-[#E0D8CC] sm:w-[68px]"
+                            style={{ borderColor: RULE }}
                           >
                             <ChevronDown
-                              size={18}
+                              size={17}
                               className={`transition-transform duration-200 ${mobileServices ? "rotate-180" : ""}`}
-                              style={inkColor}
+                              style={{ color: HEAD }}
                             />
                           </button>
                         </div>
-
                         <AnimatePresence initial={false}>
                           {mobileServices && (
                             <motion.ul
@@ -392,21 +320,17 @@ export default function Navbar() {
                               exit={{ height: 0 }}
                               transition={{ duration: 0.28, ease }}
                               className="overflow-hidden"
-                              style={{ background: TOKEN.bg }}
+                              style={{ background: SUB_BG }}
                             >
-                              {serviceItems.map((s) => (
-                                <li
-                                  key={s.href}
-                                  className="border-t"
-                                  style={{ borderColor: TOKEN.border }}
-                                >
+                              {serviceItems.map(s => (
+                                <li key={s.href} className="border-t" style={{ borderColor: RULE }}>
                                   <Link
                                     href={s.href}
-                                    className="flex items-center justify-between px-5 py-4 font-sans text-[13px] uppercase tracking-[0.08em] transition-colors hover:opacity-70 sm:px-8"
-                                    style={inkColor}
+                                    className="flex items-center justify-between px-5 py-4 font-sans text-[12px] font-semibold uppercase tracking-[0.1em] transition-opacity hover:opacity-70 sm:px-8"
+                                    style={{ color: HEAD }}
                                   >
                                     {s.label}
-                                    <ArrowUpRight size={13} style={{ color: TOKEN.gold }} />
+                                    <ArrowUpRight size={13} style={{ color: GOLD }} />
                                   </Link>
                                 </li>
                               ))}
@@ -418,16 +342,12 @@ export default function Navbar() {
                       <Link
                         href={l.href}
                         aria-current={isActive(l.href) ? "page" : undefined}
-                        className="flex items-center justify-between px-5 py-5 font-serif text-[1.75rem] italic sm:px-8"
-                        style={inkColor}
+                        className="flex items-center justify-between px-5 py-5 font-serif text-[1.65rem] italic sm:px-8"
+                        style={{ color: HEAD }}
                       >
                         {l.label}
                         {isActive(l.href) && (
-                          <span
-                            className="h-[2px] w-5"
-                            style={{ background: TOKEN.gold }}
-                            aria-hidden
-                          />
+                          <span className="h-[2px] w-5" style={{ background: GOLD }} aria-hidden />
                         )}
                       </Link>
                     )}
@@ -436,31 +356,20 @@ export default function Navbar() {
               </ul>
 
               {/* Drawer footer */}
-              <div
-                className="border-t p-5 sm:p-8"
-                style={{ borderColor: TOKEN.border }}
-              >
+              <div className="border-t p-5 sm:p-8" style={{ borderColor: RULE }}>
                 <Link
                   href="/contact"
-                  className="block px-7 py-4 text-center font-sans text-[13px] uppercase tracking-[0.08em] text-white transition-opacity hover:opacity-80"
-                  style={{ background: TOKEN.ink }}
+                  className="block py-4 text-center font-sans text-[12px] font-semibold uppercase tracking-[0.1em] text-white transition-opacity hover:opacity-90"
+                  style={{ background: HEAD }}
                 >
                   Get a quote
                 </Link>
-                <div className="mt-5 space-y-2 font-sans text-[13px]" style={{ color: TOKEN.muted }}>
-                  <a
-                    href={`mailto:${BRAND.email}`}
-                    className="flex items-center gap-2 transition-colors hover:text-[#17171A]"
-                  >
-                    <Mail size={14} style={{ color: TOKEN.gold }} />
-                    {BRAND.email}
+                <div className="mt-5 space-y-3 font-sans text-[13px]">
+                  <a href={`mailto:${BRAND.email}`} className="flex items-center gap-2 transition-opacity hover:opacity-70" style={{ color: HEAD }}>
+                    <Mail size={13} style={{ color: GOLD }} />{BRAND.email}
                   </a>
-                  <a
-                    href={`tel:${BRAND.phone.replace(/[^+\d]/g, "")}`}
-                    className="flex items-center gap-2 transition-colors hover:text-[#17171A]"
-                  >
-                    <Phone size={14} style={{ color: TOKEN.gold }} />
-                    {BRAND.phone}
+                  <a href={`tel:${BRAND.phone.replace(/[^+\d]/g, "")}`} className="flex items-center gap-2 transition-opacity hover:opacity-70" style={{ color: HEAD }}>
+                    <Phone size={13} style={{ color: GOLD }} />{BRAND.phone}
                   </a>
                 </div>
               </div>
